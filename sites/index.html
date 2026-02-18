@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surabaya Harapan | National Crisis Center</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        
+        /* GLASS EFFECT */
+        .glass {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        /* ANIMATIONS */
+        @keyframes pulse-ring {
+            0% { transform: scale(0.33); }
+            80%, 100% { opacity: 0; }
+        }
+        .pulse-ring::before {
+            content: '';
+            position: absolute;
+            left: -8px; top: -8px; right: -8px; bottom: -8px;
+            border-radius: 50%;
+            border: 2px solid #ef4444;
+            animation: pulse-ring 1.25s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 overflow-x-hidden">
+
+    <nav class="fixed w-full z-50 glass transition-all duration-300 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 h-20 flex justify-between items-center">
+            <a href="#" class="font-extrabold text-2xl flex items-center gap-2 tracking-tight">
+                <div class="bg-red-600 text-white w-10 h-10 flex items-center justify-center rounded-xl shadow-lg shadow-red-500/30">
+                    <i class="fa-solid fa-heart-pulse"></i>
+                </div>
+                <div>SBY<span class="text-red-600">Harapan</span></div>
+            </a>
+            
+            <div class="hidden md:flex gap-1 bg-slate-100/50 p-1.5 rounded-full border border-slate-200 backdrop-blur-sm">
+                <a href="edukasi.html" class="px-5 py-2 rounded-full hover:bg-white hover:shadow-sm font-bold text-slate-600 transition text-sm flex items-center gap-2">
+                    <i class="fa-solid fa-book-open text-slate-400"></i> Edukasi
+                </a>
+                <a href="bantuan.html" class="px-5 py-2 rounded-full hover:bg-white hover:shadow-sm font-bold text-slate-600 transition text-sm flex items-center gap-2">
+                    <i class="fa-solid fa-hand-holding-heart text-slate-400"></i> Bantuan
+                </a>
+                <a href="tools.html" class="px-5 py-2 rounded-full hover:bg-white hover:shadow-sm font-bold text-slate-600 transition text-sm flex items-center gap-2">
+                    <i class="fa-solid fa-screwdriver-wrench text-slate-400"></i> Tools
+                </a>
+                <a href="connect.html" class="px-5 py-2 rounded-full hover:bg-white hover:shadow-sm font-bold text-slate-600 transition text-sm flex items-center gap-2">
+                    <i class="fa-solid fa-address-book text-slate-400"></i> Direktori
+                </a>
+            </div>
+
+            <button onclick="quickExit()" class="group bg-slate-900 hover:bg-red-600 text-white px-5 py-2.5 rounded-xl font-bold transition-all shadow-xl flex items-center gap-2 border border-slate-800 text-sm">
+                <span>EXIT</span>
+                <span class="bg-slate-700 group-hover:bg-red-500 px-1.5 py-0.5 rounded text-[10px]">ESC</span>
+            </button>
+        </div>
+    </nav>
+
+    <header class="relative pt-32 pb-20 px-4">
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full h-[600px] bg-gradient-to-b from-red-50/80 to-transparent -z-10"></div>
+        
+        <div class="max-w-5xl mx-auto text-center relative z-10">
+            <div class="inline-flex items-center gap-2 bg-white text-red-700 px-4 py-1.5 rounded-full text-xs font-bold mb-8 border border-red-100 shadow-sm pulse-ring relative">
+                <span class="w-2 h-2 bg-red-600 rounded-full"></span>
+                LAYANAN KRISIS AKTIF 24 JAM
+            </div>
+            
+            <h1 class="text-5xl md:text-7xl font-extrabold text-slate-900 mb-6 leading-tight tracking-tight">
+                Harapan Selalu Ada.<br>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-red-600 to-orange-600">Kamu Tidak Sendirian.</span>
+            </h1>
+            
+            <p class="text-lg md:text-xl text-slate-500 mb-10 max-w-2xl mx-auto font-medium">
+                Pusat layanan terintegrasi untuk dukungan kesehatan mental, pencegahan bunuh diri, dan intervensi krisis di Surabaya.
+            </p>
+
+            <div class="flex flex-col md:flex-row justify-center gap-4 mb-16">
+                <a href="tel:112" class="group bg-red-600 hover:bg-red-700 text-white px-8 py-4 rounded-2xl font-bold text-lg shadow-xl shadow-red-500/20 transition-all transform hover:-translate-y-1 flex items-center justify-center gap-3">
+                    <i class="fa-solid fa-phone-volume fa-shake"></i>
+                    <span>PANGGIL DARURAT 112</span>
+                </a>
+                <a href="https://api.whatsapp.com/send/?phone=628113855472" target="_blank" class="bg-white text-slate-800 border border-slate-200 px-8 py-4 rounded-2xl font-bold text-lg shadow-sm hover:shadow-lg transition-all hover:border-green-400 flex items-center justify-center gap-3">
+                    <i class="fa-brands fa-whatsapp text-green-500 text-xl"></i>
+                    <span>Chat LISA Helpline</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <section class="max-w-7xl mx-auto px-4 -mt-10 mb-20 relative z-20">
+        <div class="grid md:grid-cols-4 gap-4">
+            <a href="edukasi.html" class="group bg-white p-6 rounded-2xl shadow-lg border border-slate-100 hover:border-blue-500 hover:shadow-blue-500/10 transition-all">
+                <div class="w-12 h-12 bg-blue-50 text-blue-600 rounded-xl flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition">
+                    <i class="fa-solid fa-book-medical"></i>
+                </div>
+                <h3 class="font-bold text-xl mb-1 text-slate-800">Edukasi & Data</h3>
+                <p class="text-sm text-slate-500">Pelajari fakta, statistik, dan mitos seputar kesehatan mental.</p>
+            </a>
+
+            <a href="bantuan.html" class="group bg-white p-6 rounded-2xl shadow-lg border border-slate-100 hover:border-orange-500 hover:shadow-orange-500/10 transition-all">
+                <div class="w-12 h-12 bg-orange-50 text-orange-600 rounded-xl flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition">
+                    <i class="fa-solid fa-hands-holding-child"></i>
+                </div>
+                <h3 class="font-bold text-xl mb-1 text-slate-800">Panduan Bantuan</h3>
+                <p class="text-sm text-slate-500">Tutorial langkah demi langkah (P3K) untuk menolong teman.</p>
+            </a>
+
+            <a href="tools.html" class="group bg-white p-6 rounded-2xl shadow-lg border border-slate-100 hover:border-purple-500 hover:shadow-purple-500/10 transition-all">
+                <div class="w-12 h-12 bg-purple-50 text-purple-600 rounded-xl flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                </div>
+                <h3 class="font-bold text-xl mb-1 text-slate-800">Interactive Tools</h3>
+                <p class="text-sm text-slate-500">Cek tingkat stres, latihan pernapasan, dan kartu safety.</p>
+            </a>
+
+            <a href="connect.html" class="group bg-white p-6 rounded-2xl shadow-lg border border-slate-100 hover:border-teal-500 hover:shadow-teal-500/10 transition-all">
+                <div class="w-12 h-12 bg-teal-50 text-teal-600 rounded-xl flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition">
+                    <i class="fa-solid fa-hospital-user"></i>
+                </div>
+                <h3 class="font-bold text-xl mb-1 text-slate-800">Direktori Kontak</h3>
+                <p class="text-sm text-slate-500">Database lengkap RS, Psikolog, dan Komunitas di Surabaya.</p>
+            </a>
+        </div>
+    </section>
+
+    <section class="py-20 bg-slate-900 text-white">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex items-center justify-between mb-10 border-b border-slate-800 pb-6">
+                <h2 class="text-3xl font-black">JARINGAN EKSTERNAL</h2>
+                <span class="text-slate-500 text-sm font-bold">MITRA & ORGANISASI TERPERCAYA</span>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <a href="https://www.intothelightid.org/" target="_blank" class="group bg-slate-800 p-8 rounded-2xl hover:bg-white hover:text-slate-900 transition-all duration-300">
+                    <div class="flex justify-between items-start mb-6">
+                        <i class="fa-solid fa-lightbulb text-4xl text-yellow-400 group-hover:text-yellow-500"></i>
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </div>
+                    <h3 class="font-bold text-xl mb-2">Into The Light ID</h3>
+                    <p class="text-sm text-slate-400 group-hover:text-slate-600">Komunitas advokasi pencegahan bunuh diri berbasis bukti ilmiah.</p>
+                </a>
+
+                <a href="https://pijarpsikologi.org/" target="_blank" class="group bg-slate-800 p-8 rounded-2xl hover:bg-white hover:text-slate-900 transition-all duration-300">
+                    <div class="flex justify-between items-start mb-6">
+                        <i class="fa-solid fa-brain text-4xl text-blue-400 group-hover:text-blue-500"></i>
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </div>
+                    <h3 class="font-bold text-xl mb-2">Pijar Psikologi</h3>
+                    <p class="text-sm text-slate-400 group-hover:text-slate-600">Layanan informasi kesehatan mental yang mudah diakses.</p>
+                </a>
+
+                <a href="https://ibunda.id/" target="_blank" class="group bg-slate-800 p-8 rounded-2xl hover:bg-white hover:text-slate-900 transition-all duration-300">
+                    <div class="flex justify-between items-start mb-6">
+                        <i class="fa-solid fa-user-doctor text-4xl text-pink-400 group-hover:text-pink-500"></i>
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </div>
+                    <h3 class="font-bold text-xl mb-2">Ibunda.id</h3>
+                    <p class="text-sm text-slate-400 group-hover:text-slate-600">Layanan konseling profesional dengan psikolog klinis.</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4">
+            <h2 class="text-2xl font-bold mb-6 text-slate-900 flex items-center gap-2">
+                <i class="fa-solid fa-location-dot text-red-600"></i> Lokasi Bantuan Terdekat (Surabaya)
+            </h2>
+            <div class="bg-white p-2 rounded-2xl shadow-xl border border-slate-200 h-[400px] w-full overflow-hidden relative">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m16!1m12!1m3!1d3957.6920155208033!2d112.7566736746059!3d-7.275836071495944!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!2m1!1srumah%20sakit%20jiwa%20surabaya!5e0!3m2!1sid!2sid!4v1708451234567!5m2!1sid!2sid" 
+                    width="100%" 
+                    height="100%" 
+                    style="border:0; border-radius: 12px;" 
+                    allowfullscreen="" 
+                    loading="lazy">
+                </iframe>
+                <a href="https://www.google.com/maps/search/psikolog+terdekat" target="_blank" class="absolute bottom-6 right-6 bg-white text-slate-900 px-4 py-2 rounded-lg font-bold shadow-lg text-sm hover:bg-slate-50">
+                    Buka di Google Maps <i class="fa-solid fa-up-right-from-square ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-white border-t border-slate-200 py-12 px-4">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+            
+            <div class="text-center md:text-left">
+                <div class="font-extrabold text-xl flex items-center gap-2 justify-center md:justify-start mb-2">
+                    <i class="fa-solid fa-heart-pulse text-red-600"></i>
+                    <span>SBY<span class="text-red-600">Harapan</span></span>
+                </div>
+                <p class="text-sm text-slate-500">Inisiatif independen untuk kesehatan mental Indonesia.</p>
+            </div>
+
+            <div class="text-sm text-slate-400 font-medium">
+                © 2026 Surabaya Harapan. All Rights Reserved.
+            </div>
+            
+            <div class="flex gap-4">
+                <a href="#" class="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-slate-400 hover:bg-slate-900 hover:text-white transition"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#" class="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-slate-400 hover:bg-slate-900 hover:text-white transition"><i class="fa-brands fa-twitter"></i></a>
+                <a href="#" class="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-slate-400 hover:bg-slate-900 hover:text-white transition"><i class="fa-solid fa-envelope"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <div class="fixed bottom-6 right-6 z-50">
+        <div id="chat-box" class="hidden flex-col w-80 h-96 bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden mb-4 animate-bounce-in">
+            <div class="bg-slate-900 p-4 flex justify-between items-center text-white">
+                <div class="flex items-center gap-2">
+                    <div class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
+                    <span class="font-bold text-sm">Asisten Virtual</span>
+                </div>
+                <button onclick="toggleChat()" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="flex-1 bg-slate-50 p-4 overflow-y-auto">
+                <div class="flex gap-2 mb-4">
+                    <div class="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center text-xs font-bold text-blue-600">AI</div>
+                    <div class="bg-white p-3 rounded-tr-xl rounded-b-xl shadow-sm text-sm text-slate-600 border border-slate-100">
+                        Halo! Ada yang bisa saya bantu? Jangan ragu untuk cerita.
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 gap-2">
+                    <button onclick="alert('Tarik napas dalam-dalam. Buka menu Tools untuk panduan relaksasi.')" class="text-left text-xs bg-white border border-slate-200 p-2 rounded hover:bg-blue-50 hover:text-blue-600 transition">😰 Saya merasa cemas</button>
+                    <button onclick="alert('Kamu tidak sendiri. Hubungi LISA Helpline di tombol WA diatas.')" class="text-left text-xs bg-white border border-slate-200 p-2 rounded hover:bg-blue-50 hover:text-blue-600 transition">😢 Saya butuh teman</button>
+                    <button onclick="alert('MOHON HUBUNGI 112 SEKARANG JUGA!')" class="text-left text-xs bg-red-50 border border-red-100 text-red-600 p-2 rounded hover:bg-red-600 hover:text-white transition font-bold">🚨 SAYA DALAM BAHAYA</button>
+                </div>
+            </div>
+        </div>
+        
+        <button onclick="toggleChat()" class="w-14 h-14 bg-blue-600 hover:bg-blue-700 text-white rounded-full shadow-lg flex items-center justify-center text-2xl transition hover:rotate-12">
+            <i class="fa-solid fa-robot"></i>
+        </button>
+    </div>
+
+    <script>
+        function quickExit() { document.body.innerHTML = ''; window.location.replace("https://www.google.com"); }
+        document.addEventListener('keydown', (e) => { if (e.key === "Escape") quickExit(); });
+        function toggleChat() { document.getElementById('chat-box').classList.toggle('hidden'); }
+    </script>
+</body>
+</html>

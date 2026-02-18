@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panduan Bantuan (P3K) | Surabaya Harapan</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        
+        .glass {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        /* Copy Button Animation */
+        .copy-btn:active { transform: scale(0.95); }
+        .copy-success { background-color: #22c55e !important; border-color: #22c55e !important; color: white !important; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 overflow-x-hidden">
+
+    <nav class="fixed w-full z-50 glass transition-all duration-300 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 h-20 flex justify-between items-center">
+            <a href="index.html" class="font-extrabold text-2xl flex items-center gap-2 tracking-tight">
+                <div class="bg-red-600 text-white w-10 h-10 flex items-center justify-center rounded-xl shadow-lg shadow-red-500/30">
+                    <i class="fa-solid fa-heart-pulse"></i>
+                </div>
+                <div>SBY<span class="text-red-600">Harapan</span></div>
+            </a>
+            
+            <div class="hidden md:flex gap-1 bg-slate-100/50 p-1.5 rounded-full border border-slate-200 backdrop-blur-sm">
+                <a href="index.html" class="px-5 py-2 rounded-full hover:bg-white hover:shadow-sm font-bold text-slate-600 transition text-sm">Home</a>
+                <a href="edukasi.html" class="px-5 py-2 rounded-full hover:bg-white hover:shadow-sm font-bold text-slate-600 transition text-sm">Edukasi</a>
+                <a href="#" class="px-5 py-2 rounded-full bg-white shadow-sm font-bold text-red-600 transition text-sm cursor-default">Bantuan</a>
+                <a href="tools.html" class="px-5 py-2 rounded-full hover:bg-white hover:shadow-sm font-bold text-slate-600 transition text-sm">Tools</a>
+                <a href="connect.html" class="px-5 py-2 rounded-full hover:bg-white hover:shadow-sm font-bold text-slate-600 transition text-sm">Direktori</a>
+            </div>
+
+            <button onclick="quickExit()" class="group bg-slate-900 hover:bg-red-600 text-white px-5 py-2.5 rounded-xl font-bold transition-all shadow-xl flex items-center gap-2 border border-slate-800 text-sm">
+                <span>EXIT</span>
+                <span class="bg-slate-700 group-hover:bg-red-500 px-1.5 py-0.5 rounded text-[10px]">ESC</span>
+            </button>
+        </div>
+    </nav>
+
+    <header class="pt-32 pb-24 px-4 bg-orange-50 text-center relative overflow-hidden">
+        <div class="max-w-4xl mx-auto relative z-10">
+            <span class="bg-orange-100 text-orange-700 font-bold tracking-widest text-xs uppercase px-3 py-1 rounded-full mb-6 inline-block border border-orange-200">
+                Mental Health First Aid
+            </span>
+            <h1 class="text-4xl md:text-6xl font-black mb-6 text-slate-900 leading-tight">
+                Jadilah Penyelamat.<br>
+                <span class="text-orange-600">Tanpa Menghakimi.</span>
+            </h1>
+            <p class="text-xl text-slate-600 max-w-2xl mx-auto leading-relaxed mb-10">
+                Menghadapi teman yang ingin bunuh diri itu menakutkan. Tapi keberadaanmu sangat berarti. Ini adalah panduan langkah demi langkah (P3K) untuk menyelamatkan mereka.
+            </p>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center max-w-3xl mx-auto">
+                <div class="bg-white p-4 rounded-xl shadow-sm border border-orange-100">
+                    <i class="fa-solid fa-eye text-2xl text-orange-500 mb-2"></i>
+                    <div class="font-bold text-sm">AMATI</div>
+                </div>
+                <div class="bg-white p-4 rounded-xl shadow-sm border border-orange-100">
+                    <i class="fa-solid fa-ear-listen text-2xl text-orange-500 mb-2"></i>
+                    <div class="font-bold text-sm">DENGAR</div>
+                </div>
+                <div class="bg-white p-4 rounded-xl shadow-sm border border-orange-100">
+                    <i class="fa-solid fa-comment-medical text-2xl text-orange-500 mb-2"></i>
+                    <div class="font-bold text-sm">TANYA</div>
+                </div>
+                <div class="bg-white p-4 rounded-xl shadow-sm border border-orange-100">
+                    <i class="fa-solid fa-hand-holding-medical text-2xl text-orange-500 mb-2"></i>
+                    <div class="font-bold text-sm">BANTU</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="py-24 px-4 bg-white">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-3xl font-black mb-12 text-slate-900 text-center">PRINSIP "W.A.I.T"</h2>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="flex gap-6 p-6 rounded-2xl border border-slate-100 hover:shadow-xl transition duration-300">
+                    <div class="text-5xl font-black text-slate-200">W</div>
+                    <div>
+                        <h3 class="text-xl font-bold text-blue-600 mb-2">Watch (Amati)</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">Perhatikan perubahan perilaku drastis. Apakah mereka menarik diri? Memposting hal gelap di sosmed? Memberikan barang berharga? Ini sinyal bahaya.</p>
+                    </div>
+                </div>
+
+                <div class="flex gap-6 p-6 rounded-2xl border border-slate-100 hover:shadow-xl transition duration-300 bg-red-50/50 border-red-100">
+                    <div class="text-5xl font-black text-red-200">A</div>
+                    <div>
+                        <h3 class="text-xl font-bold text-red-600 mb-2">Ask (Tanya)</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">Tanyakan secara gamblang: <strong>"Apakah kamu berpikir untuk bunuh diri?"</strong> Jangan gunakan eufemisme. Pertanyaan langsung menunjukkan keseriusan dan kepedulianmu.</p>
+                    </div>
+                </div>
+
+                <div class="flex gap-6 p-6 rounded-2xl border border-slate-100 hover:shadow-xl transition duration-300">
+                    <div class="text-5xl font-black text-slate-200">I</div>
+                    <div>
+                        <h3 class="text-xl font-bold text-green-600 mb-2">It will pass (Validasi)</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">Validasi perasaan mereka. Katakan bahwa perasaan ini berat, tapi bersifat sementara. Berikan harapan tanpa meremehkan masalahnya.</p>
+                    </div>
+                </div>
+
+                <div class="flex gap-6 p-6 rounded-2xl border border-slate-100 hover:shadow-xl transition duration-300">
+                    <div class="text-5xl font-black text-slate-200">T</div>
+                    <div>
+                        <h3 class="text-xl font-bold text-purple-600 mb-2">Talk to Pros (Bawa ke Pro)</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">Kamu bukan superhero. Jangan simpan rahasia ini. Ajak mereka ke Psikolog, RS, atau hubungi 112 bersama-sama.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-4 bg-slate-900 text-white">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-12">
+                <span class="bg-yellow-500 text-black font-bold px-3 py-1 rounded text-xs">PENTING</span>
+                <h2 class="text-3xl font-black mt-4 mb-2">Bingung Mau Ngomong Apa?</h2>
+                <p class="text-slate-400">Gunakan contekan script di bawah ini. Klik tombol untuk menyalin teks (Copy).</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12">
+                <div>
+                    <h3 class="text-xl font-bold text-green-400 mb-6 flex items-center gap-2">
+                        <i class="fa-solid fa-circle-check"></i> KATAKAN INI (DO's)
+                    </h3>
+                    
+                    <div class="space-y-4">
+                        <div class="bg-slate-800 p-4 rounded-xl border border-slate-700 flex justify-between items-center gap-4">
+                            <p class="text-sm text-slate-300 italic">"Aku perhatiin kamu beda belakangan ini. Jujur aku khawatir sama kamu."</p>
+                            <button onclick="copyText(this, 'Aku perhatiin kamu beda belakangan ini. Jujur aku khawatir sama kamu.')" class="copy-btn bg-slate-700 hover:bg-white hover:text-slate-900 text-white px-3 py-2 rounded-lg text-xs font-bold transition">
+                                <i class="fa-solid fa-copy"></i>
+                            </button>
+                        </div>
+
+                        <div class="bg-slate-800 p-4 rounded-xl border border-slate-700 flex justify-between items-center gap-4">
+                            <p class="text-sm text-slate-300 italic">"Kamu gak sendirian. Aku di sini, aku siap dengerin cerita kamu tanpa nge-judge."</p>
+                            <button onclick="copyText(this, 'Kamu gak sendirian. Aku di sini, aku siap dengerin cerita kamu tanpa nge-judge.')" class="copy-btn bg-slate-700 hover:bg-white hover:text-slate-900 text-white px-3 py-2 rounded-lg text-xs font-bold transition">
+                                <i class="fa-solid fa-copy"></i>
+                            </button>
+                        </div>
+
+                        <div class="bg-slate-800 p-4 rounded-xl border border-slate-700 flex justify-between items-center gap-4">
+                            <p class="text-sm text-slate-300 italic">"Makasih udah berani cerita. Perasaanmu itu valid, dan kamu berharga buatku."</p>
+                            <button onclick="copyText(this, 'Makasih udah berani cerita. Perasaanmu itu valid, dan kamu berharga buatku.')" class="copy-btn bg-slate-700 hover:bg-white hover:text-slate-900 text-white px-3 py-2 rounded-lg text-xs font-bold transition">
+                                <i class="fa-solid fa-copy"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="text-xl font-bold text-red-500 mb-6 flex items-center gap-2">
+                        <i class="fa-solid fa-circle-xmark"></i> JANGAN KATAKAN (DON'Ts)
+                    </h3>
+                    
+                    <div class="space-y-4 opacity-80">
+                        <div class="bg-red-900/20 p-4 rounded-xl border border-red-900/50">
+                            <p class="text-sm text-red-300 font-bold line-through">"Ah, kamu kurang bersyukur/ibadah aja."</p>
+                            <p class="text-xs text-slate-400 mt-1">Alasan: Menghakimi keyakinan mereka hanya menambah rasa bersalah.</p>
+                        </div>
+                        <div class="bg-red-900/20 p-4 rounded-xl border border-red-900/50">
+                            <p class="text-sm text-red-300 font-bold line-through">"Jangan ngomong bodoh gitu ah."</p>
+                            <p class="text-xs text-slate-400 mt-1">Alasan: Meremehkan rasa sakit mereka. Mereka akan berhenti cerita.</p>
+                        </div>
+                        <div class="bg-red-900/20 p-4 rounded-xl border border-red-900/50">
+                            <p class="text-sm text-red-300 font-bold line-through">"Lihat tuh orang lain masalahnya lebih berat."</p>
+                            <p class="text-xs text-slate-400 mt-1">Alasan: Penderitaan itu subjektif. Ini bukan kompetisi nasib.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-4 bg-white">
+        <div class="max-w-5xl mx-auto">
+            <h2 class="text-3xl font-black mb-8 text-slate-900 border-l-8 border-purple-600 pl-4">Lapor Konten Bunuh Diri</h2>
+            <p class="text-slate-600 mb-10">Jika temanmu memposting ancaman bunuh diri di media sosial, segera laporkan agar platform bisa mengirim bantuan otomatis.</p>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="border border-slate-200 p-6 rounded-xl hover:shadow-lg transition">
+                    <div class="flex items-center gap-3 mb-4 font-bold text-pink-600">
+                        <i class="fa-brands fa-instagram text-2xl"></i> Instagram
+                    </div>
+                    <ol class="list-decimal pl-4 space-y-2 text-sm text-slate-600">
+                        <li>Klik titik tiga (...) di pojok postingan.</li>
+                        <li>Pilih <strong>Report</strong> (Laporkan).</li>
+                        <li>Pilih <strong>Suicide or self-injury</strong>.</li>
+                    </ol>
+                </div>
+                <div class="border border-slate-200 p-6 rounded-xl hover:shadow-lg transition">
+                    <div class="flex items-center gap-3 mb-4 font-bold text-black">
+                        <i class="fa-brands fa-tiktok text-2xl"></i> TikTok
+                    </div>
+                    <ol class="list-decimal pl-4 space-y-2 text-sm text-slate-600">
+                        <li>Tekan lama video atau klik Share.</li>
+                        <li>Pilih <strong>Report</strong>.</li>
+                        <li>Pilih <strong>Suicide and Self-Harm</strong>.</li>
+                    </ol>
+                </div>
+                <div class="border border-slate-200 p-6 rounded-xl hover:shadow-lg transition">
+                    <div class="flex items-center gap-3 mb-4 font-bold text-slate-800">
+                        <i class="fa-brands fa-x-twitter text-2xl"></i> Twitter / X
+                    </div>
+                    <ol class="list-decimal pl-4 space-y-2 text-sm text-slate-600">
+                        <li>Klik titik tiga di pojok tweet.</li>
+                        <li>Pilih <strong>Report Post</strong>.</li>
+                        <li>Pilih <strong>Self-harm or suicide</strong>.</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-slate-900 text-white py-12 px-4 border-t-4 border-red-600">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="text-center md:text-left">
+                <div class="font-extrabold text-xl flex items-center gap-2 justify-center md:justify-start mb-2">
+                    <i class="fa-solid fa-heart-pulse text-red-600"></i>
+                    <span>SBY<span class="text-red-600">Harapan</span></span>
+                </div>
+                <p class="text-sm text-slate-400">Inisiatif independen untuk kesehatan mental Indonesia.</p>
+            </div>
+            <div class="text-sm text-slate-500 font-medium">
+                © 2026 Surabaya Harapan. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function quickExit() {
+            document.body.innerHTML = '<div style="background:white;width:100%;height:100vh;"></div>';
+            window.location.replace("https://www.google.com");
+        }
+        document.addEventListener('keydown', (e) => {
+            if (e.key === "Escape") quickExit();
+        });
+
+        // COPY TO CLIPBOARD LOGIC
+        function copyText(btn, text) {
+            navigator.clipboard.writeText(text).then(() => {
+                // Visual Feedback
+                const originalIcon = btn.innerHTML;
+                btn.innerHTML = '<i class="fa-solid fa-check"></i>';
+                btn.classList.add('copy-success');
+                
+                setTimeout(() => {
+                    btn.innerHTML = originalIcon;
+                    btn.classList.remove('copy-success');
+                }, 2000);
+            });
+        }
+    </script>
+</body>
+</html>

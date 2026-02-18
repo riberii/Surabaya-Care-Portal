@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Self-Care Tools | Surabaya Harapan</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        
+        .glass {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        /* BREATHING ANIMATION FIXED */
+        .circle-container {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 350px; /* Saya tinggikan biar lega */
+        }
+        .circle {
+            background-color: #6366f1; /* Indigo-500 */
+            height: 250px; /* DIPERBESAR DARI 200px JADI 250px */
+            width: 250px;  /* DIPERBESAR */
+            border-radius: 50%;
+            position: absolute;
+            z-index: 10;
+            display: flex; /* Flexbox biar text di tengah */
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            transition: all 4s ease-in-out; 
+            box-shadow: 0 0 50px rgba(99, 102, 241, 0.4);
+        }
+        .circle-gradient {
+            background: conic-gradient(#4f46e5 0%, #818cf8 40%, #c7d2fe 100%);
+            height: 300px; /* Gradient ikutan besar */
+            width: 300px;
+            z-index: 5;
+            border-radius: 50%;
+            position: absolute;
+            animation: spin 10s linear infinite;
+            opacity: 0.3;
+        }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+        
+        /* SCALING LOGIC */
+        .grow { transform: scale(1.1); } /* Jangan terlalu besar nanti pecah */
+        .shrink { transform: scale(0.9); } /* Jangan terlalu kecil nanti teks keluar */
+
+        /* SAFETY CARD DESIGN */
+        .safety-card-bg {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        .safety-card-bg::before {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 60%);
+            transform: rotate(30deg);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 overflow-x-hidden">
+
+    <nav class="fixed w-full z-50 glass transition-all duration-300 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 h-20 flex justify-between items-center">
+            <a href="index.html" class="font-extrabold text-2xl flex items-center gap-2 tracking-tight">
+                <div class="bg-red-600 text-white w-10 h-10 flex items-center justify-center rounded-xl shadow-lg shadow-red-500/30">
+                    <i class="fa-solid fa-heart-pulse"></i>
+                </div>
+                <div>SBY<span class="text-red-600">Harapan</span></div>
+            </a>
+            
+            <div class="hidden md:flex gap-1 bg-slate-100/50 p-1.5 rounded-full border border-slate-200 backdrop-blur-sm">
+                <a href="index.html" class="px-5 py-2 rounded-full hover:bg-white hover:shadow-sm font-bold text-slate-600 transition text-sm">Home</a>
+                <a href="edukasi.html" class="px-5 py-2 rounded-full hover:bg-white hover:shadow-sm font-bold text-slate-600 transition text-sm">Edukasi</a>
+                <a href="bantuan.html" class="px-5 py-2 rounded-full hover:bg-white hover:shadow-sm font-bold text-slate-600 transition text-sm">Bantuan</a>
+                <a href="#" class="px-5 py-2 rounded-full bg-white shadow-sm font-bold text-red-600 transition text-sm cursor-default">Tools</a>
+                <a href="connect.html" class="px-5 py-2 rounded-full hover:bg-white hover:shadow-sm font-bold text-slate-600 transition text-sm">Direktori</a>
+            </div>
+
+            <button onclick="quickExit()" class="group bg-slate-900 hover:bg-red-600 text-white px-5 py-2.5 rounded-xl font-bold transition-all shadow-xl flex items-center gap-2 border border-slate-800 text-sm">
+                <span>EXIT</span>
+                <span class="bg-slate-700 group-hover:bg-red-500 px-1.5 py-0.5 rounded text-[10px]">ESC</span>
+            </button>
+        </div>
+    </nav>
+
+    <header class="pt-32 pb-24 px-4 bg-indigo-900 text-white text-center relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-full bg-[url('https://www.transparenttextures.com/patterns/stardust.png')] opacity-20"></div>
+        
+        <div class="max-w-4xl mx-auto relative z-10">
+            <span class="bg-indigo-800 text-indigo-200 font-bold tracking-widest text-xs uppercase px-3 py-1 rounded-full mb-6 inline-block border border-indigo-700">
+                Digital First Aid Kit
+            </span>
+            <h1 class="text-4xl md:text-6xl font-black mb-6 leading-tight">
+                Tenangkan Pikiran.<br>
+                <span class="text-indigo-400">Kendalikan Situasi.</span>
+            </h1>
+            <p class="text-xl text-indigo-200 max-w-2xl mx-auto leading-relaxed">
+                Kumpulan alat bantu psikologis interaktif untuk meredakan kecemasan, serangan panik, dan merencanakan keselamatan diri secara mandiri.
+            </p>
+        </div>
+    </header>
+
+    <section class="py-24 px-4 bg-white relative overflow-hidden">
+        <div class="max-w-5xl mx-auto">
+            <div class="flex flex-col md:flex-row items-center gap-12">
+                
+                <div class="md:w-1/2">
+                    <h2 class="text-3xl font-black text-slate-900 mb-4 flex items-center gap-3">
+                        <i class="fa-solid fa-lungs text-indigo-600"></i> Teknik Pernapasan 4-7-8
+                    </h2>
+                    <p class="text-slate-600 mb-8 leading-relaxed">
+                        Teknik ini terbukti secara medis dapat menurunkan detak jantung dan meredakan kecemasan dalam hitungan menit. Ikuti instruksi visual di samping.
+                    </p>
+                    
+                    <div class="space-y-4 bg-indigo-50 p-6 rounded-2xl border border-indigo-100">
+                        <div class="flex items-center gap-4">
+                            <span class="bg-white w-8 h-8 rounded-full flex items-center justify-center font-bold text-indigo-600 shadow-sm">1</span>
+                            <span class="text-sm font-bold text-indigo-900">Tarik Napas (Inhale) - 4 Detik</span>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <span class="bg-white w-8 h-8 rounded-full flex items-center justify-center font-bold text-indigo-600 shadow-sm">2</span>
+                            <span class="text-sm font-bold text-indigo-900">Tahan (Hold) - 7 Detik</span>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <span class="bg-white w-8 h-8 rounded-full flex items-center justify-center font-bold text-indigo-600 shadow-sm">3</span>
+                            <span class="text-sm font-bold text-indigo-900">Hembuskan (Exhale) - 8 Detik</span>
+                        </div>
+                    </div>
+
+                    <button onclick="startBreathing()" id="breathBtn" class="mt-8 bg-indigo-600 hover:bg-indigo-700 text-white px-8 py-4 rounded-xl font-bold text-lg shadow-lg shadow-indigo-200 w-full transition-all transform active:scale-95">
+                        <i class="fa-solid fa-play mr-2"></i> Mulai Latihan
+                    </button>
+                </div>
+
+                <div class="md:w-1/2 flex justify-center">
+                    <div class="circle-container w-full">
+                        <div class="circle-gradient"></div>
+                        <div class="circle flex items-center justify-center text-white font-bold text-xl text-center p-4 shadow-2xl" id="breathText">
+                            Siap?
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-4 bg-slate-50">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-12">
+                <span class="text-teal-600 font-bold tracking-widest text-xs uppercase">Panic Attack Stopper</span>
+                <h2 class="text-3xl font-black mt-2 text-slate-900">Teknik Grounding (5-4-3-2-1)</h2>
+                <p class="text-slate-600 mt-4">Saat panik menyerang, gunakan indra tubuhmu untuk kembali ke masa kini (Reality Check). Centang kotak di bawah ini.</p>
+            </div>
+
+            <div class="bg-white p-8 rounded-3xl shadow-xl border border-slate-200 space-y-6">
+                <label class="flex items-start gap-4 p-4 rounded-xl border border-slate-100 hover:bg-teal-50 hover:border-teal-200 transition cursor-pointer group">
+                    <input type="checkbox" class="w-6 h-6 mt-1 text-teal-600 accent-teal-600 rounded focus:ring-teal-500">
+                    <div>
+                        <h4 class="font-bold text-lg text-slate-800 group-hover:text-teal-700">5 Benda yang bisa dilihat</h4>
+                        <p class="text-xs text-slate-500">Contoh: Jam dinding, sepatu, awan, HP, gelas.</p>
+                    </div>
+                </label>
+                <label class="flex items-start gap-4 p-4 rounded-xl border border-slate-100 hover:bg-teal-50 hover:border-teal-200 transition cursor-pointer group">
+                    <input type="checkbox" class="w-6 h-6 mt-1 text-teal-600 accent-teal-600 rounded focus:ring-teal-500">
+                    <div>
+                        <h4 class="font-bold text-lg text-slate-800 group-hover:text-teal-700">4 Benda yang bisa disentuh</h4>
+                        <p class="text-xs text-slate-500">Contoh: Kain baju, meja dingin, rambut, kulit tangan.</p>
+                    </div>
+                </label>
+                <label class="flex items-start gap-4 p-4 rounded-xl border border-slate-100 hover:bg-teal-50 hover:border-teal-200 transition cursor-pointer group">
+                    <input type="checkbox" class="w-6 h-6 mt-1 text-teal-600 accent-teal-600 rounded focus:ring-teal-500">
+                    <div>
+                        <h4 class="font-bold text-lg text-slate-800 group-hover:text-teal-700">3 Suara yang bisa didengar</h4>
+                        <p class="text-xs text-slate-500">Contoh: Suara AC, kendaraan lewat, napas sendiri.</p>
+                    </div>
+                </label>
+                <label class="flex items-start gap-4 p-4 rounded-xl border border-slate-100 hover:bg-teal-50 hover:border-teal-200 transition cursor-pointer group">
+                    <input type="checkbox" class="w-6 h-6 mt-1 text-teal-600 accent-teal-600 rounded focus:ring-teal-500">
+                    <div>
+                        <h4 class="font-bold text-lg text-slate-800 group-hover:text-teal-700">2 Bau yang bisa dicium</h4>
+                        <p class="text-xs text-slate-500">Contoh: Sabun, kopi, udara luar, parfum.</p>
+                    </div>
+                </label>
+                <label class="flex items-start gap-4 p-4 rounded-xl border border-slate-100 hover:bg-teal-50 hover:border-teal-200 transition cursor-pointer group">
+                    <input type="checkbox" class="w-6 h-6 mt-1 text-teal-600 accent-teal-600 rounded focus:ring-teal-500">
+                    <div>
+                        <h4 class="font-bold text-lg text-slate-800 group-hover:text-teal-700">1 Hal yang bisa dirasakan lidah</h4>
+                        <p class="text-xs text-slate-500">Contoh: Rasa sisa makanan, minum air, permen.</p>
+                    </div>
+                </label>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-4 bg-slate-900 text-white">
+        <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-16 items-center">
+            
+            <div>
+                <h2 class="text-3xl font-black mb-6 text-yellow-400">Buat Kartu Keselamatan</h2>
+                <p class="text-slate-400 mb-8">
+                    Safety Plan adalah dokumen pribadi berisi strategi saat krisis. Isi form ini, dan kami akan buatkan kartu digital untuk kamu simpan (Screenshot).
+                </p>
+
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-slate-500 mb-2">Nama / Panggilan</label>
+                        <input type="text" id="inputName" placeholder="Nama Kamu" class="w-full bg-slate-800 border border-slate-700 p-4 rounded-xl text-white focus:border-yellow-500 focus:outline-none transition">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-slate-500 mb-2">Strategi Penenang (Coping)</label>
+                        <input type="text" id="inputCoping" placeholder="Cth: Dengar lagu Jazz, Main Game, Tidur" class="w-full bg-slate-800 border border-slate-700 p-4 rounded-xl text-white focus:border-yellow-500 focus:outline-none transition">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-slate-500 mb-2">Orang yang Bisa Dihubungi</label>
+                        <input type="text" id="inputContact" placeholder="Cth: Mama, Pacar, Sahabat" class="w-full bg-slate-800 border border-slate-700 p-4 rounded-xl text-white focus:border-yellow-500 focus:outline-none transition">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-slate-500 mb-2">Alasan untuk Bertahan</label>
+                        <input type="text" id="inputReason" placeholder="Cth: Kucingku, Cita-cita, Liburan ke Bali" class="w-full bg-slate-800 border border-slate-700 p-4 rounded-xl text-white focus:border-yellow-500 focus:outline-none transition">
+                    </div>
+                    
+                    <button onclick="generateCard()" class="w-full bg-yellow-500 hover:bg-yellow-400 text-black font-black px-8 py-4 rounded-xl mt-4 transition shadow-lg shadow-yellow-500/20">
+                        <i class="fa-solid fa-wand-magic-sparkles mr-2"></i> BUAT KARTU SAYA
+                    </button>
+                </div>
+            </div>
+
+            <div class="flex justify-center">
+                <div id="safetyCard" class="hidden w-full max-w-sm safety-card-bg rounded-2xl shadow-2xl p-8 border border-slate-700 transform transition hover:scale-105 duration-500">
+                    <div class="flex justify-between items-start mb-8">
+                        <div>
+                            <div class="text-[10px] text-slate-400 font-bold tracking-widest uppercase">SURABAYA HARAPAN</div>
+                            <div class="text-white font-black text-xl italic">SAFETY PASS</div>
+                        </div>
+                        <i class="fa-solid fa-heart-pulse text-red-500 text-3xl"></i>
+                    </div>
+
+                    <div class="space-y-5">
+                        <div>
+                            <div class="text-[10px] text-slate-400 uppercase font-bold mb-1">PEMEGANG KARTU</div>
+                            <div id="cardName" class="text-white font-bold text-lg tracking-wide">MARQUIS</div>
+                        </div>
+                        <div>
+                            <div class="text-[10px] text-slate-400 uppercase font-bold mb-1">STRATEGI COPING</div>
+                            <div id="cardCoping" class="text-yellow-400 font-medium">Mendengarkan Musik</div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="flex-1">
+                                <div class="text-[10px] text-slate-400 uppercase font-bold mb-1">KONTAK</div>
+                                <div id="cardContact" class="text-white font-medium">Ibu</div>
+                            </div>
+                            <div class="flex-1">
+                                <div class="text-[10px] text-slate-400 uppercase font-bold mb-1">ALASAN HIDUP</div>
+                                <div id="cardReason" class="text-white font-medium">Kucing</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 pt-4 border-t border-slate-700/50 flex justify-between items-center">
+                        <div class="text-[10px] text-slate-500">DARURAT: HUBUNGI 112</div>
+                        <i class="fa-brands fa-cc-visa text-2xl text-slate-500/50"></i>
+                    </div>
+                </div>
+                
+                <div id="cardPlaceholder" class="w-full max-w-sm h-64 border-2 border-dashed border-slate-700 rounded-2xl flex flex-col items-center justify-center text-slate-500">
+                    <i class="fa-regular fa-id-card text-4xl mb-2"></i>
+                    <span class="text-sm">Kartu akan muncul di sini...</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer class="bg-white border-t border-slate-200 py-12 px-4">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="text-center md:text-left">
+                <div class="font-extrabold text-xl flex items-center gap-2 justify-center md:justify-start mb-2">
+                    <i class="fa-solid fa-heart-pulse text-red-600"></i>
+                    <span>SBY<span class="text-red-600">Harapan</span></span>
+                </div>
+                <p class="text-sm text-slate-400">Inisiatif independen untuk kesehatan mental Indonesia.</p>
+            </div>
+            <div class="text-sm text-slate-500 font-medium">
+                © 2026 Surabaya Harapan. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 1. QUICK EXIT
+        function quickExit() {
+            document.body.innerHTML = '<div style="background:white;width:100%;height:100vh;"></div>';
+            window.location.replace("https://www.google.com");
+        }
+        document.addEventListener('keydown', (e) => {
+            if (e.key === "Escape") quickExit();
+        });
+
+        // 2. BREATHING LOGIC (4-7-8)
+        const circle = document.querySelector('.circle');
+        const text = document.getElementById('breathText');
+        const btn = document.getElementById('breathBtn');
+        let isBreathing = false;
+
+        function breathAnimation() {
+            // INHALE (4s)
+            text.innerText = 'Tarik Napas...';
+            circle.className = 'circle grow'; // Membesar
+            circle.style.transition = "all 4s ease-in-out";
+            
+            setTimeout(() => {
+                // HOLD (7s)
+                text.innerText = 'Tahan...';
+                
+                setTimeout(() => {
+                    // EXHALE (8s)
+                    text.innerText = 'Hembuskan...';
+                    circle.className = 'circle shrink'; // Mengecil
+                    circle.style.transition = "all 8s ease-in-out";
+                }, 7000); // Wait 7s hold
+                
+            }, 4000); // Wait 4s inhale
+        }
+
+        function startBreathing() {
+            if(isBreathing) return;
+            isBreathing = true;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-2"></i> Sedang Berjalan...';
+            btn.classList.add('opacity-50', 'cursor-not-allowed');
+            
+            breathAnimation(); // First run
+            setInterval(breathAnimation, 19000); // Loop every 19s (4+7+8)
+        }
+
+        // 3. SAFETY CARD GENERATOR
+        function generateCard() {
+            const name = document.getElementById('inputName').value || 'Nama Kamu';
+            const coping = document.getElementById('inputCoping').value || '-';
+            const contact = document.getElementById('inputContact').value || '-';
+            const reason = document.getElementById('inputReason').value || '-';
+
+            // Inject Values
+            document.getElementById('cardName').innerText = name.toUpperCase();
+            document.getElementById('cardCoping').innerText = coping;
+            document.getElementById('cardContact').innerText = contact;
+            document.getElementById('cardReason').innerText = reason;
+
+            // Show Card, Hide Placeholder
+            document.getElementById('cardPlaceholder').classList.add('hidden');
+            document.getElementById('safetyCard').classList.remove('hidden');
+            document.getElementById('safetyCard').classList.add('animate-pulse'); // Effect
+            setTimeout(() => document.getElementById('safetyCard').classList.remove('animate-pulse'), 1000);
+        }
+    </script>
+</body>
+</html>

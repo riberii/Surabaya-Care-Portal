@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pusat Edukasi & Data | Surabaya Harapan</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        
+        /* GLASS NAV */
+        .glass {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        /* ANIMATED PROGRESS BARS */
+        @keyframes fillBar { from { width: 0%; } to { width: var(--w); } }
+        .progress-fill { animation: fillBar 1.5s ease-out forwards; }
+
+        /* FLIP CARD EFFECT */
+        .myth-card { transition: all 0.3s ease; }
+        .myth-card:hover { transform: translateY(-5px); box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 overflow-x-hidden">
+
+    <nav class="fixed w-full z-50 glass transition-all duration-300 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 h-20 flex justify-between items-center">
+            <a href="index.html" class="font-extrabold text-2xl flex items-center gap-2 tracking-tight">
+                <div class="bg-red-600 text-white w-10 h-10 flex items-center justify-center rounded-xl shadow-lg shadow-red-500/30">
+                    <i class="fa-solid fa-heart-pulse"></i>
+                </div>
+                <div>SBY<span class="text-red-600">Harapan</span></div>
+            </a>
+            
+            <div class="hidden md:flex gap-1 bg-slate-100/50 p-1.5 rounded-full border border-slate-200 backdrop-blur-sm">
+                <a href="index.html" class="px-5 py-2 rounded-full hover:bg-white hover:shadow-sm font-bold text-slate-600 transition text-sm">Home</a>
+                <a href="#" class="px-5 py-2 rounded-full bg-white shadow-sm font-bold text-red-600 transition text-sm cursor-default">Edukasi</a>
+                <a href="bantuan.html" class="px-5 py-2 rounded-full hover:bg-white hover:shadow-sm font-bold text-slate-600 transition text-sm">Bantuan</a>
+                <a href="tools.html" class="px-5 py-2 rounded-full hover:bg-white hover:shadow-sm font-bold text-slate-600 transition text-sm">Tools</a>
+                <a href="connect.html" class="px-5 py-2 rounded-full hover:bg-white hover:shadow-sm font-bold text-slate-600 transition text-sm">Direktori</a>
+            </div>
+
+            <button onclick="quickExit()" class="group bg-slate-900 hover:bg-red-600 text-white px-5 py-2.5 rounded-xl font-bold transition-all shadow-xl flex items-center gap-2 border border-slate-800 text-sm">
+                <span>EXIT</span>
+                <span class="bg-slate-700 group-hover:bg-red-500 px-1.5 py-0.5 rounded text-[10px]">ESC</span>
+            </button>
+        </div>
+    </nav>
+
+    <header class="pt-32 pb-24 px-4 bg-slate-900 text-white text-center relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-full opacity-20 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"></div>
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-blue-600/20 rounded-full blur-3xl -z-10"></div>
+
+        <div class="max-w-4xl mx-auto relative z-10">
+            <span class="text-blue-400 font-bold tracking-widest text-sm uppercase mb-4 block">Ensiklopedia Kesehatan Mental</span>
+            <h1 class="text-4xl md:text-6xl font-black mb-6 leading-tight">
+                Pahami Fakta.<br>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-teal-400">Hapus Stigma.</span>
+            </h1>
+            <p class="text-xl text-slate-400 max-w-2xl mx-auto leading-relaxed">
+                Bunuh diri adalah masalah kesehatan masyarakat yang kompleks, namun <strong>dapat dicegah</strong>. Pelajari data, tanda bahaya, dan langkah mitigasinya di sini.
+            </p>
+        </div>
+    </header>
+
+    <div class="sticky top-20 z-40 bg-white/90 backdrop-blur border-b border-slate-200 py-4 overflow-x-auto">
+        <div class="max-w-7xl mx-auto px-4 flex gap-4 text-sm font-bold whitespace-nowrap">
+            <a href="#statistik" class="px-4 py-2 bg-slate-100 hover:bg-blue-600 hover:text-white rounded-lg transition">📊 Statistik</a>
+            <a href="#tanda" class="px-4 py-2 bg-slate-100 hover:bg-red-600 hover:text-white rounded-lg transition">⚠️ Tanda Bahaya</a>
+            <a href="#mitos" class="px-4 py-2 bg-slate-100 hover:bg-yellow-500 hover:text-white rounded-lg transition">🤔 Mitos vs Fakta</a>
+            <a href="#risiko" class="px-4 py-2 bg-slate-100 hover:bg-purple-600 hover:text-white rounded-lg transition">🧬 Faktor Risiko</a>
+            <a href="#video" class="px-4 py-2 bg-slate-100 hover:bg-red-500 hover:text-white rounded-lg transition">🎬 Video</a>
+            <a href="#faq" class="px-4 py-2 bg-slate-100 hover:bg-teal-600 hover:text-white rounded-lg transition">❓ FAQ</a>
+        </div>
+    </div>
+
+    <section id="statistik" class="py-24 px-4 bg-white">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex items-center gap-4 mb-12">
+                <div class="w-16 h-1 bg-blue-600 rounded-full"></div>
+                <h2 class="text-3xl font-black text-slate-900 uppercase">Data & Realita</h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-16 items-start">
+                <div>
+                    <h3 class="text-2xl font-bold mb-6">Krisis Global & Lokal</h3>
+                    <p class="text-slate-600 mb-6 leading-relaxed">
+                        Menurut Organisasi Kesehatan Dunia (WHO), lebih dari <strong>700.000 orang</strong> meninggal karena bunuh diri setiap tahun. Di Indonesia, angka ini seringkali tidak terlaporkan (underreported) karena stigma sosial dan agama yang kuat.
+                    </p>
+                    <div class="bg-slate-50 border-l-4 border-blue-600 p-6 rounded-r-xl mb-8">
+                        <p class="font-bold text-slate-800 text-lg mb-2">"Fenomena Gunung Es"</p>
+                        <p class="text-sm text-slate-500">
+                            Untuk setiap 1 kematian bunuh diri, diperkirakan ada <strong>20 percobaan bunuh diri</strong> lainnya yang dilakukan oleh individu yang menderita dalam diam.
+                        </p>
+                    </div>
+                    <ul class="space-y-4">
+                        <li class="flex items-center gap-3">
+                            <span class="w-8 h-8 rounded-full bg-red-100 text-red-600 flex items-center justify-center font-bold">1</span>
+                            <span class="font-medium">Penyebab kematian ke-4 terbesar pada usia 15-29 tahun.</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <span class="w-8 h-8 rounded-full bg-red-100 text-red-600 flex items-center justify-center font-bold">2</span>
+                            <span class="font-medium">Laki-laki memiliki tingkat kematian lebih tinggi (metode letal).</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <span class="w-8 h-8 rounded-full bg-red-100 text-red-600 flex items-center justify-center font-bold">3</span>
+                            <span class="font-medium">77% kasus terjadi di negara berpenghasilan rendah-menengah.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="bg-slate-900 text-white p-8 rounded-3xl shadow-2xl">
+                    <h4 class="font-bold text-lg mb-8 text-center text-slate-300">STATISTIK PREVALENSI (GLOBAL)</h4>
+                    
+                    <div class="mb-6">
+                        <div class="flex justify-between text-sm mb-2">
+                            <span>Remaja (15-24 thn)</span>
+                            <span class="font-bold text-red-400">Tinggi</span>
+                        </div>
+                        <div class="w-full bg-slate-700 h-4 rounded-full overflow-hidden">
+                            <div class="bg-red-500 h-full progress-fill" style="--w: 85%"></div>
+                        </div>
+                    </div>
+
+                    <div class="mb-6">
+                        <div class="flex justify-between text-sm mb-2">
+                            <span>Dewasa Muda (25-34 thn)</span>
+                            <span class="font-bold text-orange-400">Sedang</span>
+                        </div>
+                        <div class="w-full bg-slate-700 h-4 rounded-full overflow-hidden">
+                            <div class="bg-orange-500 h-full progress-fill" style="--w: 65%"></div>
+                        </div>
+                    </div>
+
+                    <div class="mb-6">
+                        <div class="flex justify-between text-sm mb-2">
+                            <span>Lansia (>65 thn)</span>
+                            <span class="font-bold text-yellow-400">Rentan Isolasi</span>
+                        </div>
+                        <div class="w-full bg-slate-700 h-4 rounded-full overflow-hidden">
+                            <div class="bg-yellow-500 h-full progress-fill" style="--w: 55%"></div>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 pt-6 border-t border-slate-700 text-center text-xs text-slate-500">
+                        Sumber Data: World Health Organization (Suicide Worldwide Report)
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="tanda" class="py-24 px-4 bg-red-50">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-red-600 font-bold tracking-widest text-sm uppercase">Early Detection</span>
+                <h2 class="text-4xl font-black text-slate-900 mt-2 mb-6">Kenali Tanda-Tanda Bahaya</h2>
+                <p class="text-slate-600 text-lg">
+                    Sebagian besar individu memberikan "kode" atau sinyal sebelum melakukan percobaan. Mengenali tanda ini bisa menyelamatkan nyawa.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-2xl shadow-xl border-t-8 border-red-500 hover:-translate-y-2 transition duration-300">
+                    <div class="w-14 h-14 bg-red-100 text-red-600 rounded-full flex items-center justify-center text-2xl mb-6">
+                        <i class="fa-solid fa-comment-dots"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Tanda Verbal</h3>
+                    <p class="text-slate-500 text-sm mb-6">Seringkali diucapkan secara tersirat atau bercanda ("Dark Jokes").</p>
+                    <ul class="space-y-3">
+                        <li class="flex items-start gap-3 text-slate-700">
+                            <i class="fa-solid fa-check text-red-500 mt-1"></i>
+                            <span>"Aku ingin mati saja."</span>
+                        </li>
+                        <li class="flex items-start gap-3 text-slate-700">
+                            <i class="fa-solid fa-check text-red-500 mt-1"></i>
+                            <span>"Semua akan lebih baik kalau aku gak ada."</span>
+                        </li>
+                        <li class="flex items-start gap-3 text-slate-700">
+                            <i class="fa-solid fa-check text-red-500 mt-1"></i>
+                            <span>"Aku merasa terjebak, gak ada jalan keluar."</span>
+                        </li>
+                        <li class="flex items-start gap-3 text-slate-700">
+                            <i class="fa-solid fa-check text-red-500 mt-1"></i>
+                            <span>"Aku cuma jadi beban buat kalian."</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="bg-white p-8 rounded-2xl shadow-xl border-t-8 border-orange-500 hover:-translate-y-2 transition duration-300">
+                    <div class="w-14 h-14 bg-orange-100 text-orange-600 rounded-full flex items-center justify-center text-2xl mb-6">
+                        <i class="fa-solid fa-person-walking-dashed-line-arrow-right"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Tanda Perilaku</h3>
+                    <p class="text-slate-500 text-sm mb-6">Perubahan drastis dalam rutinitas sehari-hari.</p>
+                    <ul class="space-y-3">
+                        <li class="flex items-start gap-3 text-slate-700">
+                            <i class="fa-solid fa-check text-orange-500 mt-1"></i>
+                            <span>Menarik diri dari teman & keluarga (Isolasi).</span>
+                        </li>
+                        <li class="flex items-start gap-3 text-slate-700">
+                            <i class="fa-solid fa-check text-orange-500 mt-1"></i>
+                            <span>Membagikan barang-barang berharga/kesayangan.</span>
+                        </li>
+                        <li class="flex items-start gap-3 text-slate-700">
+                            <i class="fa-solid fa-check text-orange-500 mt-1"></i>
+                            <span>Mencari alat/cara bunuh diri di internet.</span>
+                        </li>
+                        <li class="flex items-start gap-3 text-slate-700">
+                            <i class="fa-solid fa-check text-orange-500 mt-1"></i>
+                            <span>Pola tidur berantakan (Insomnia/Hypersomnia).</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="bg-white p-8 rounded-2xl shadow-xl border-t-8 border-purple-500 hover:-translate-y-2 transition duration-300">
+                    <div class="w-14 h-14 bg-purple-100 text-purple-600 rounded-full flex items-center justify-center text-2xl mb-6">
+                        <i class="fa-solid fa-masks-theater"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Tanda Emosional</h3>
+                    <p class="text-slate-500 text-sm mb-6">Fluktuasi suasana hati yang ekstrem dan tidak wajar.</p>
+                    <ul class="space-y-3">
+                        <li class="flex items-start gap-3 text-slate-700">
+                            <i class="fa-solid fa-check text-purple-500 mt-1"></i>
+                            <span>Kehilangan minat pada hobi (Anhedonia).</span>
+                        </li>
+                        <li class="flex items-start gap-3 text-slate-700">
+                            <i class="fa-solid fa-check text-purple-500 mt-1"></i>
+                            <span>Mudah marah, tersinggung, atau mengamuk.</span>
+                        </li>
+                        <li class="flex items-start gap-3 text-slate-700">
+                            <i class="fa-solid fa-check text-purple-500 mt-1"></i>
+                            <span>Rasa malu atau penghinaan yang mendalam.</span>
+                        </li>
+                        <li class="flex items-start gap-3 text-slate-700">
+                            <i class="fa-solid fa-check text-purple-500 mt-1"></i>
+                            <span><strong>Ketenangan Tiba-tiba:</strong> Jika seseorang yang sangat depresi tiba-tiba terlihat sangat tenang/lega, ini tanda BAHAYA (mereka sudah membuat keputusan).</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="mitos" class="py-24 px-4 bg-slate-900 text-white">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-3xl font-black mb-12 text-center text-yellow-400">🤔 MEMATAHKAN MITOS</h2>
+            
+            <div class="space-y-6">
+                <div class="myth-card bg-slate-800 p-8 rounded-2xl border border-slate-700">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="bg-red-500 text-white text-xs font-bold px-3 py-1 rounded-full">MITOS</span>
+                        <h3 class="text-xl font-bold text-slate-200">"Orang yang bunuh diri itu egois dan tidak memikirkan keluarga."</h3>
+                    </div>
+                    <div class="pl-4 border-l-4 border-green-500">
+                        <span class="text-green-400 font-bold text-sm block mb-1">FAKTA ILMIAH:</span>
+                        <p class="text-slate-400">
+                            Bunuh diri bukan soal egois. Individu tersebut menderita <strong>Psychological Pain</strong> (rasa sakit psikis) yang tak tertahankan. Otak mereka mengalami "Tunnel Vision" (pandangan menyempit) di mana mereka merasa kematian adalah satu-satunya cara untuk menghentikan rasa sakit, dan mereka sering percaya bahwa keluarga akan "lebih bahagia" tanpa mereka (perasaan menjadi beban).
+                        </p>
+                    </div>
+                </div>
+
+                <div class="myth-card bg-slate-800 p-8 rounded-2xl border border-slate-700">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="bg-red-500 text-white text-xs font-bold px-3 py-1 rounded-full">MITOS</span>
+                        <h3 class="text-xl font-bold text-slate-200">"Menanyakan soal bunuh diri akan menanamkan ide itu di kepala mereka."</h3>
+                    </div>
+                    <div class="pl-4 border-l-4 border-green-500">
+                        <span class="text-green-400 font-bold text-sm block mb-1">FAKTA ILMIAH:</span>
+                        <p class="text-slate-400">
+                            Penelitian membuktikan sebaliknya. Menanyakan secara langsung ("Apa kamu berpikir untuk mengakhiri hidup?") justru <strong>menurunkan kecemasan</strong>. Mereka merasa lega karena beban rahasianya terangkat dan ada yang peduli. Ini adalah langkah awal pencegahan.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="myth-card bg-slate-800 p-8 rounded-2xl border border-slate-700">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="bg-red-500 text-white text-xs font-bold px-3 py-1 rounded-full">MITOS</span>
+                        <h3 class="text-xl font-bold text-slate-200">"Orang yang benar-benar ingin mati tidak akan ngomong-ngomong dulu."</h3>
+                    </div>
+                    <div class="pl-4 border-l-4 border-green-500">
+                        <span class="text-green-400 font-bold text-sm block mb-1">FAKTA ILMIAH:</span>
+                        <p class="text-slate-400">
+                            Salah besar. 8 dari 10 orang yang bunuh diri memberikan tanda-tanda peringatan (verbal/perilaku) sebelumnya. Itu adalah teriakan minta tolong (Cry for Help). Jangan pernah meremehkan ancaman bunuh diri sebagai "cari perhatian".
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="risiko" class="py-24 px-4 bg-white">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-3xl font-black mb-12 text-slate-900">🧬 Faktor Risiko Kompleks</h2>
+            <p class="text-slate-600 max-w-3xl mb-10">Tidak ada penyebab tunggal bunuh diri. Ini adalah kombinasi faktor biologis, psikologis, dan sosial.</p>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="border border-slate-200 p-6 rounded-xl hover:shadow-lg transition">
+                    <h3 class="font-bold text-blue-600 mb-3 text-lg">Biologis / Medis</h3>
+                    <ul class="list-disc pl-5 space-y-2 text-sm text-slate-600">
+                        <li>Gangguan mental (Depresi, Bipolar, Skizofrenia, BPD).</li>
+                        <li>Nyeri kronis atau penyakit terminal.</li>
+                        <li>Riwayat keluarga dengan bunuh diri (Genetik).</li>
+                    </ul>
+                </div>
+                <div class="border border-slate-200 p-6 rounded-xl hover:shadow-lg transition">
+                    <h3 class="font-bold text-purple-600 mb-3 text-lg">Psikologis / Lingkungan</h3>
+                    <ul class="list-disc pl-5 space-y-2 text-sm text-slate-600">
+                        <li>Kehilangan orang dicintai (kematian/putus cinta).</li>
+                        <li>Trauma masa kecil (Abuse/Bullying).</li>
+                        <li>Tekanan akademik atau pekerjaan yang ekstrem.</li>
+                        <li>Masalah finansial mendadak.</li>
+                    </ul>
+                </div>
+                <div class="border border-slate-200 p-6 rounded-xl hover:shadow-lg transition">
+                    <h3 class="font-bold text-teal-600 mb-3 text-lg">Sosial / Kultural</h3>
+                    <ul class="list-disc pl-5 space-y-2 text-sm text-slate-600">
+                        <li>Isolasi sosial (Kesepian akut).</li>
+                        <li>Stigma dalam mencari bantuan mental.</li>
+                        <li>Akses mudah ke sarana mematikan (obat/senjata).</li>
+                        <li>Paparan pemberitaan bunuh diri yang tidak etis.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="video" class="py-24 px-4 bg-slate-50">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-3xl font-black mb-10 text-center text-slate-900">🎬 Edukasi Visual</h2>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-white p-4 rounded-2xl shadow-lg">
+                    <div class="aspect-video bg-black rounded-xl overflow-hidden mb-4">
+                        <iframe class="w-full h-full" src="https://www.youtube.com/embed/NqMQizUqzFo" title="Webinar Pencegahan Bunuh Diri" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                    <h3 class="font-bold text-lg">Webinar Pencegahan (UGM)</h3>
+                    <p class="text-sm text-slate-500">Penjelasan akademis dan praktis tentang pencegahan.</p>
+                </div>
+
+                <div class="bg-white p-4 rounded-2xl shadow-lg">
+                    <div class="aspect-video bg-black rounded-xl overflow-hidden mb-4">
+                        <iframe class="w-full h-full" src="https://www.youtube.com/embed/3D4mI3d-gHA" title="Satu Persen Video" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </div>
+                    <h3 class="font-bold text-lg">Saat Keinginan Itu Muncul</h3>
+                    <p class="text-sm text-slate-500">Apa yang harus dilakukan saat pikiran bunuh diri datang? (Satu Persen)</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="faq" class="py-24 px-4 bg-white">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-3xl font-black mb-10 text-center text-slate-900">Pertanyaan Sering Diajukan (FAQ)</h2>
+            
+            <div class="space-y-4">
+                <details class="group bg-slate-50 p-6 rounded-xl border border-slate-200 cursor-pointer">
+                    <summary class="flex justify-between items-center font-bold text-lg list-none">
+                        <span>Apa bedanya sedih biasa dan depresi klinis?</span>
+                        <span class="transition group-open:rotate-180"><i class="fa-solid fa-chevron-down"></i></span>
+                    </summary>
+                    <div class="text-slate-600 mt-4 leading-relaxed text-sm">
+                        Sedih adalah emosi normal yang bersifat sementara dan biasanya ada pemicu jelas. Depresi klinis adalah gangguan suasana hati yang berlangsung minimal 2 minggu, mempengaruhi pola tidur/makan, energi, konsentrasi, dan rasa berharga, seringkali tanpa pemicu eksternal yang jelas.
+                    </div>
+                </details>
+
+                <details class="group bg-slate-50 p-6 rounded-xl border border-slate-200 cursor-pointer">
+                    <summary class="flex justify-between items-center font-bold text-lg list-none">
+                        <span>Apakah orang yang pernah mencoba bunuh diri akan mencoba lagi?</span>
+                        <span class="transition group-open:rotate-180"><i class="fa-solid fa-chevron-down"></i></span>
+                    </summary>
+                    <div class="text-slate-600 mt-4 leading-relaxed text-sm">
+                        Riwayat percobaan bunuh diri adalah faktor risiko terkuat untuk percobaan di masa depan. Namun, dengan intervensi terapi dan dukungan yang tepat, banyak penyintas yang pulih sepenuhnya dan menjalani hidup yang bermakna.
+                    </div>
+                </details>
+
+                <details class="group bg-slate-50 p-6 rounded-xl border border-slate-200 cursor-pointer">
+                    <summary class="flex justify-between items-center font-bold text-lg list-none">
+                        <span>Ke mana harus mencari bantuan jika tidak punya uang?</span>
+                        <span class="transition group-open:rotate-180"><i class="fa-solid fa-chevron-down"></i></span>
+                    </summary>
+                    <div class="text-slate-600 mt-4 leading-relaxed text-sm">
+                        Di Indonesia, layanan psikiater di RSUD dan Puskesmas tertentu ditanggung oleh <strong>BPJS Kesehatan</strong>. Selain itu, ada layanan konseling gratis terbatas dari komunitas seperti Pijar Psikologi atau Yayasan Pulih.
+                    </div>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-slate-900 text-white py-12 px-4 border-t-4 border-red-600">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="text-center md:text-left">
+                <div class="font-extrabold text-xl flex items-center gap-2 justify-center md:justify-start mb-2">
+                    <i class="fa-solid fa-heart-pulse text-red-600"></i>
+                    <span>SBY<span class="text-red-600">Harapan</span></span>
+                </div>
+                <p class="text-sm text-slate-400">Inisiatif independen untuk kesehatan mental Indonesia.</p>
+            </div>
+            <div class="text-sm text-slate-500 font-medium">
+                © 2026 Surabaya Harapan. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function quickExit() {
+            document.body.innerHTML = '<div style="background:white;width:100%;height:100vh;"></div>';
+            window.location.replace("https://www.google.com");
+        }
+        document.addEventListener('keydown', (e) => {
+            if (e.key === "Escape") quickExit();
+        });
+    </script>
+</body>
+</html>
