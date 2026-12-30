@@ -3,6 +3,7 @@ from flask import Flask, render_template
 app = Flask(__name__, template_folder='sites')
 
 # 1. Halaman UTAMA
+@app.route('/index.html')
 @app.route('/')
 def home():
     return render_template('index.html')
